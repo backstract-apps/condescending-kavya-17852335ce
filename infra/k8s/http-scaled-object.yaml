@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: condescending-kavya-17852335ce-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-bdb9f9-coll-7f7568e199824866919a44b038ff9016/ # e.g. /infallible-naveen-... condescending-kavya-17852335ce/
+  scaleTargetRef:
+    name: condescending-kavya-17852335ce-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: condescending-kavya-17852335ce-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

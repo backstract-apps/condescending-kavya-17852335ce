@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: condescending-kavya-17852335ce-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: condescending-kavya-17852335ce
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
